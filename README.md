@@ -9,11 +9,11 @@ Containers:
 
 ## Management scripts
 
-| Script      | Functionality                                           |
-| ----------- | ------------------------------------------------------- |
-| 01-up.sh    | pull docker images and starts mongodb and mongo-express |
-| 02-down.sh  | Stops the database and management UI                    |
-| 03-clean.sh | removes all related resources and docker images         |
+| Script      | Functionality                                          |
+| ----------- | ------------------------------------------------------ |
+| 01-up.sh    | pull docker images and start mongodb and mongo-express |
+| 02-down.sh  | Stop the database and management UI                    |
+| 03-clean.sh | remove all related resources, data and docker images   |
 
 ## Default credentials
 
@@ -26,7 +26,7 @@ The default credentials can be changed with the corresponding environment variab
 
 **Special characters:** avoid characters such as `@ : / ? # %` in the database username and password, because they break the connection URL.
 
-**Changing the database password later:** MongoDB applies it only when the data volume is empty. `docker compose down -v` resets it, but **deletes all your data**.
+**Changing the database password later:** MongoDB applies it only when the data volume is empty.
 
 To use your own passwords, put a `.env` file next to the compose file before the first start:
 
@@ -46,4 +46,4 @@ WEB_PASSWORD=your-web-password
 
 Both ports are open only to your own machine.
 
-&lt;db> - your database name insode MongoDB.
+&lt;db> - your database name in MongoDB.
